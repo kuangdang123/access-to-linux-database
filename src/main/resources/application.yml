@@ -2,10 +2,22 @@ server:
   port: 8090
 
 spring:
-    application:
-        name: access-to-linux-database
-    datasource:
-        url: jdbc:mysql://localhost:3306
-        username: root
-        password: 123456
-        driver-class-name: com.mysql.cj.jdbc.Driver
+  application:
+    name: access-to-linux-database
+  datasource:
+#    world:
+#      url: jdbc:mysql://localhost:3306/world
+#      username: root
+#      password: 123456
+#      driver-class-name: com.mysql.cj.jdbc.Driver
+
+      url: jdbc:mysql://localhost:3306/test
+      username: root
+      password: 123456
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+mybatis-plus:
+  type-aliases-package: com.example.accesstolinuxdatabase.entity
+  configuration:
+    map-underscore-to-camel-case: false   # 这样，大写的时候就不会将其转换为下划线_
