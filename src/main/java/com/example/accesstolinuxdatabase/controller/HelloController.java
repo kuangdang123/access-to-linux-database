@@ -1,10 +1,10 @@
 package com.example.accesstolinuxdatabase.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.accesstolinuxdatabase.entity.City;
 import com.example.accesstolinuxdatabase.service.CityService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -15,6 +15,7 @@ import java.util.List;
  * 相当与一个测试类
  * */
 
+@RequestMapping("/citys")
 @RestController
 public class HelloController {
     @GetMapping
@@ -24,12 +25,6 @@ public class HelloController {
 
     @Autowired
     private CityService cityService;    // 注入服接口
-
-
-    @GetMapping("/list")
-    public List<City> list() {
-        return cityService.list();
-    }
 
     @Autowired
     private DataSource dataSource;
@@ -41,5 +36,49 @@ public class HelloController {
         catch (SQLException e){
             return "数据库连接失败:  " +  e.getMessage();
         }
+    }
+
+    // 查询
+    @GetMapping("/list")
+    public List<City> list() {
+        return cityService.list();
+    }
+
+    // 新增
+    @PostMapping("/save")
+    public String save(@RequestBody City city) {
+        boolean res = cityService.save(city);
+        if(res) {return "success: " + city.toString();}
+        else{return "error";}
+    }
+
+    // 修改
+    @PostMapping("/mod")
+    public String mod(@RequestBody City city) {
+        boolean res = cityService.updateById(city);
+        if(res) {return "success: " + city.toString();}
+        else{return "error";}
+    }
+
+    // 新增或修改
+    @PostMapping("/saveormod")
+    public String saveOrMod(@RequestBody City city) {
+        boolean res = cityService.saveOrUpdate(city);   // 存在则更改，不存在则添加
+        if(res) {return "success: " + city.toString();}
+        else{return "error";}
+    }
+
+    // 删除
+    @DeleteMapping("/delete")
+    public boolean delete(Integer id) {
+        return cityService.removeById(id);
+    }
+
+    // 模糊查询
+    @PostMapping("/listP")
+    public List<City> listP(@RequestBody City city) {
+        LambdaQueryWrapper<City> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.like(City::getCountrycode, city.getCountrycode());
+        return cityService.list(lambdaQueryWrapper);
     }
 }
