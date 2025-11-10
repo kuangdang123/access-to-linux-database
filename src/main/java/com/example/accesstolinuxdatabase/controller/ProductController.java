@@ -719,7 +719,7 @@ public class ProductController {
 
             List<Map<String, Object>> result = productService.listMaps(queryWrapper);
             if (!result.isEmpty() && result.get(0).get("total_value") != null) {
-                Double totalValue = ((Number) result.get(0).get("total_value")).doubleValue();
+                double totalValue = ((Number) result.get(0).get("total_value")).doubleValue();
                 totalValue = Math.round(totalValue * 100.0) / 100.0;
                 return Result.success("统计成功", totalValue);
             } else {
