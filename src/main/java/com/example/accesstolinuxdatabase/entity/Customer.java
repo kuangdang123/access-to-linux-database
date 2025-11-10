@@ -13,8 +13,11 @@ import java.util.Date;
 public class Customer {
     @TableId(value = "customer_id", type = IdType.AUTO)
     private int customerId;
+    @TableField("username")
     private String username;
+    @TableField("email")
     private String email;
+    @TableField("phone")
     private String phone;
     @TableField("registration_date")
     private Date registrationDate;
