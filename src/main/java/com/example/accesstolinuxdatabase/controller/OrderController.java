@@ -637,7 +637,7 @@ public class OrderController {
 
             List<Map<String, Object>> result = orderService.listMaps(queryWrapper);
             if (!result.isEmpty() && result.get(0).get("total_sales") != null) {
-                Double totalSales = ((Number) result.get(0).get("total_sales")).doubleValue();
+                double totalSales = ((Number) result.get(0).get("total_sales")).doubleValue();
                 totalSales = Math.round(totalSales * 100.0) / 100.0;
                 return Result.success("统计成功", totalSales);
             } else {
