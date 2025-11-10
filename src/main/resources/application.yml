@@ -5,15 +5,19 @@ spring:
   application:
     name: access-to-linux-database
   datasource:
-      url: jdbc:mysql://localhost:3306/world_copy
-      username: root
-      password: 123456
-      driver-class-name: com.mysql.cj.jdbc.Driver
+#      url: jdbc:mysql://localhost:3306/world_copy
+#      username: root
+#      password: 123456
+#      driver-class-name: com.mysql.cj.jdbc.Driver
 
 #      url: jdbc:mysql://localhost:3306/test
 #      username: root
 #      password: 123456
 #      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/ecommerce_platform
+      username: root
+      password: 123456
+      driver-class-name: com.mysql.cj.jdbc.Driver
 
 
 mybatis-plus:
